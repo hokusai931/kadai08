@@ -1,0 +1,110 @@
+
+/* 全体の設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", "Noto Sans JP", sans-serif;
+    background: linear-gradient(135deg, #211638, #49316d, #8264a8);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+/* メインコンテンツ */
+main {
+    width: 90%;
+    max-width: 500px;
+    padding: 50px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* タイトル */
+h1 {
+    font-size: 28px;
+    margin-bottom: 35px;
+    letter-spacing: 4px;
+    color: #f4dcff;
+}
+
+/* 占い結果 */
+h2 {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #ffffff;
+    padding: 25px 15px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+}
+
+
+/* 説明文 */
+.description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #eee0ff;
+}
+
+/* 入力フォーム */
+.form-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #f4dcff;
+}
+
+/* テキスト・日付入力欄 */
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #33234b;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border: 2px solid #e3b8ff;
+    box-shadow: 0 0 8px rgba(227, 184, 255, 0.5);
+}
+
+/* 占いボタン */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #c18aff, #9060d4);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #d5aaff, #a77ae8);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}

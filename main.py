@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -80,6 +81,53 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+@app.route('/uranai/')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play/', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday = request.form.get("birthday")
+
+    try:
+        # 名前が未入力の場合はエラー
+        if not name:
+            raise ValueError()
+
+        # 生年月日が未入力の場合はエラー
+        if not birthday:
+            raise ValueError()
+
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+
+        # 生年月日の形式をチェック
+        birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+
+        results_table = [5, 1, 3, 2, 4]
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        uranai_rank = results_table[index]
+
+    except ValueError:
+        uranai_rank = -1
+
+    if(uranai_rank == 5):
+        message = "今日は人生最高の日になるでしょう"
+    elif(uranai_rank == 4):
+        message = "なにかいいことが起こるかも"
+    elif(uranai_rank == 3):
+        message = "悪いことが起きないでしょう"
+    elif(uranai_rank == 2):
+        message = "まわりをよく見ましょう"
+    elif(uranai_rank == 1):
+        message = "引き篭もれ"
+    else:
+        message = "入力不備のため失敗しました"
+
+    return render_template('uranai_play.html',
+                           result_message=message)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
